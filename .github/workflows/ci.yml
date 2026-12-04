@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read      # the workflow can read the repo, nothing more
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven    # reuse ~/.m2 between runs
+
+      # Compile, run every test (Testcontainers uses the runner's Docker) and build the jar
+      - name: Build and test
+        run: ./mvnw -B verify

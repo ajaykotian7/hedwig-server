@@ -7,3 +7,8 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate    # Hibernate checks entities against the schema but never changes it; Flyway owns the schema
+  springdoc:
+    api-docs:
+      enabled: false    # API docs are off unless a profile turns them on (dev does)
+    swagger-ui:
+      enabled: false
